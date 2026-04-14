@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Course Finder — UX Strategy | Great Learning</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gl-navy: #0D1B3E;
+      --gl-blue: #1A56DB;
+      --gl-blue-light: #EBF1FF;
+      --gl-teal: #0E9F6E;
+      --gl-teal-light: #E3FCEC;
+      --gl-amber: #E3A008;
+      --gl-amber-light: #FDF3D0;
+      --gl-coral: #E02424;
+      --gl-coral-light: #FDF2F2;
+      --gl-purple: #7E3AF2;
+      --gl-purple-light: #EDE9FE;
+      --gl-border: #E5E9F0;
+      --gl-bg: #F7F8FC;
+      --gl-text: #111827;
+      --gl-text-muted: #6B7280;
+      --gl-text-light: #9CA3AF;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: #ffffff;
+      color: var(--gl-text);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* COVER */
+    .cover {
+      background: var(--gl-navy);
+      color: #ffffff;
+      padding: 80px 64px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .cover-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .cover h1 {
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1.1;
+      font-weight: 400;
+      max-width: 640px;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 em {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .cover-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 32px;
+    }
+
+    .cover-meta-item label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.35);
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .cover-meta-item span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 400;
+    }
+
+    /* LAYOUT */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--gl-border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-num {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gl-text-light);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--gl-navy);
+      margin-bottom: 8px;
+    }
+
+    .section-intro {
+      font-size: 15px;
+      color: var(--gl-text-muted);
+      max-width: 560px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gl-navy);
+      margin-bottom: 10px;
+      margin-top: 32px;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--gl-text);
+      font-size: 15px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* CALLOUT */
+    .callout {
+      background: var(--gl-blue-light);
+      border-left: 3px solid var(--gl-blue);
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin: 24px 0;
+      font-size: 14px;
+      color: #1e3a8a;
+      line-height: 1.6;
+    }
+
+    .callout strong {
+      font-weight: 600;
+    }
+
+    .callout-amber {
+      background: var(--gl-amber-light);
+      border-left-color: var(--gl-amber);
+      color: #78350f;
+    }
+
+    .callout-teal {
+      background: var(--gl-teal-light);
+      border-left-color: var(--gl-teal);
+      color: #064e3b;
+    }
+
+    /* STAT GRID */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--gl-border);
+      border: 1px solid var(--gl-border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 32px 0;
+    }
+
+    .stat-cell {
+      background: #ffffff;
+      padding: 22px 20px;
+    }
+
+    .stat-cell .num {
+      font-family: var(--serif);
+      font-size: 34px;
+      color: var(--gl-navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-cell .label {
+      font-size: 12px;
+      color: var(--gl-text-muted);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .stat-cell .delta {
+      font-size: 11px;
+      color: var(--gl-coral);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .stat-cell .delta.pos {
+      color: var(--gl-teal);
+    }
+
+    /* PROBLEM/OPPORTUNITY TWO-COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 32px 0;
+    }
+
+    .card {
+      border: 1px solid var(--gl-border);
+      border-radius: 10px;
+      padding: 22px;
+      background: #ffffff;
+    }
+
+    .card-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card-label.problem {
+      color: var(--gl-coral);
+    }
+
+    .card-label.opp {
+      color: var(--gl-teal);
+    }
+
+    .card ul {
+      padding-left: 16px;
+    }
+
+    .card li {
+      font-size: 13.5px;
+      color: var(--gl-text-muted);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .card li strong {
+      color: var(--gl-text);
+      font-weight: 500;
+    }
+
+    /* USER FLOW */
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 32px 0;
+      overflow-x: auto;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 130px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flow-box {
+      border: 1px solid var(--gl-border);
+      border-radius: 8px;
+      padding: 16px 14px;
+      background: #ffffff;
+      flex: 1;
+    }
+
+    .flow-box .step-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gl-text-light);
+      margin-bottom: 8px;
+    }
+
+    .flow-box .step-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gl-navy);
+      margin-bottom: 6px;
+    }
+
+    .flow-box .step-desc {
+      font-size: 12px;
+      color: var(--gl-text-muted);
+      line-height: 1.5;
+    }
+
+    .flow-box.active {
+      background: var(--gl-navy);
+      border-color: var(--gl-navy);
+    }
+
+    .flow-box.active .step-num {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .flow-box.active .step-name {
+      color: #ffffff;
+    }
+
+    .flow-box.active .step-desc {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      color: var(--gl-text-light);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* WIREFRAME */
+    .wireframe-wrap {
+      border: 1px solid var(--gl-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 32px 0;
+      background: var(--gl-bg);
+    }
+
+    .wireframe-bar {
+      background: #E9EBF0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--gl-border);
+    }
+
+    .wireframe-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #D1D5DB;
+    }
+
+    .wireframe-url {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--gl-text-muted);
+      margin-left: 8px;
+      border: 1px solid var(--gl-border);
+    }
+
+    .wireframe-body {
+      padding: 0;
+    }
+
+    /* LP WIREFRAME */
+    .lp-hero {
+      background: var(--gl-navy);
+      padding: 36px 32px;
+      color: #fff;
+    }
+
+    .lp-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .lp-logo {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: -0.01em;
+    }
+
+    .lp-nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .lp-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 16px;
+    }
+
+    .lp-h1 {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .lp-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 24px;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    .lp-cta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lp-cta-primary {
+      background: #1A56DB;
+      color: #fff;
+      border-radius: 6px;
+      padding: 11px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lp-cta-secondary {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .lp-social-proof {
+      display: flex;
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lp-sp-item {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .lp-sp-item strong {
+      display: block;
+      font-size: 17px;
+      font-family: var(--serif);
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+      margin-bottom: 1px;
+    }
+
+    .lp-trust-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--gl-border);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--gl-text-muted);
+    }
+
+    .trust-logo {
+      background: var(--gl-border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--gl-text-muted);
+    }
+
+    .lp-courses-strip {
+      background: #F9FAFB;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--gl-border);
+    }
+
+    .lp-cs-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gl-text-light);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .lp-course-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid var(--gl-border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: var(--gl-text-muted);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--gl-blue-light);
+      border-color: var(--gl-blue);
+      color: var(--gl-blue);
+      font-weight: 500;
+    }
+
+    .lp-testimonial-row {
+      padding: 20px 32px;
+      background: #ffffff;
+    }
+
+    .testimonial-card {
+      background: var(--gl-bg);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tc-quote {
+      font-size: 12px;
+      color: var(--gl-text-muted);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .tc-person {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tc-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gl-blue-light);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--gl-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tc-name {
+      font-size: 11px;
+      color: var(--gl-text);
+      font-weight: 500;
+    }
+
+    .tc-role {
+      font-size: 10px;
+      color: var(--gl-text-light);
+    }
+
+    /* CHAT WIREFRAME */
+    .chat-wrap {
+      background: #F0F2F5;
+      padding: 20px 24px;
+      min-height: 320px;
+    }
+
+    .chat-header {
+      background: var(--gl-navy);
+      border-radius: 10px 10px 0 0;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gl-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .chat-header-text {}
+
+    .chat-header-name {
+      font-size: 13px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .chat-header-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .chat-body {
+      background: #ffffff;
+      border-radius: 0 0 10px 10px;
+      padding: 20px 18px;
+      border: 1px solid var(--gl-border);
+      border-top: none;
+    }
+
+    .msg {
+      display: flex;
+      margin-bottom: 14px;
+    }
+
+    .msg.bot {
+      justify-content: flex-start;
+    }
+
+    .msg.user {
+      justify-content: flex-end;
+    }
+
+    .msg-bubble {
+      max-width: 76%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .bot .msg-bubble {
+      background: var(--gl-bg);
+      color: var(--gl-text);
+      border-radius: 4px 12px 12px 12px;
+    }
+
+    .user .msg-bubble {
+      background: var(--gl-blue);
+      color: white;
+      border-radius: 12px 4px 12px 12px;
+    }
+
+    .msg-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      margin-left: 0;
+    }
+
+    .msg-opt {
+      border: 1px solid var(--gl-blue);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: var(--gl-blue);
+      cursor: pointer;
+      background: white;
+      font-weight: 500;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gl-border);
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--gl-border);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--gl-text-muted);
+      background: var(--gl-bg);
+      font-family: var(--sans);
+    }
+
+    .chat-send {
+      background: var(--gl-blue);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* DATA TAG TABLE */
+    .tag-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .tag-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--gl-bg);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gl-text-muted);
+      border-bottom: 1px solid var(--gl-border);
+    }
+
+    .tag-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--gl-border);
+      vertical-align: top;
+      color: var(--gl-text);
+      line-height: 1.5;
+    }
+
+    .tag-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--gl-purple-light);
+      color: var(--gl-purple);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      margin: 2px 2px 2px 0;
+    }
+
+    .tag-pill.teal {
+      background: var(--gl-teal-light);
+      color: var(--gl-teal);
+    }
+
+    .tag-pill.amber {
+      background: var(--gl-amber-light);
+      color: #92400e;
+    }
+
+    .tag-pill.blue {
+      background: var(--gl-blue-light);
+      color: var(--gl-blue);
+    }
+
+    /* Q&A MAP */
+    .qa-tree {
+      background: var(--gl-bg);
+      border: 1px solid var(--gl-border);
+      border-radius: 10px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+
+    .qa-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-bottom: 4px;
+    }
+
+    .qa-line {
+      width: 1px;
+      background: var(--gl-border);
+      margin: 0 20px;
+      flex-shrink: 0;
+      align-self: stretch;
+    }
+
+    .qa-node {
+      border: 1px solid var(--gl-border);
+      border-radius: 8px;
+      background: white;
+      padding: 12px 16px;
+      flex: 1;
+      margin-bottom: 6px;
+    }
+
+    .qa-node .q-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gl-text-light);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .qa-node .q-text {
+      font-size: 13px;
+      color: var(--gl-navy);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .qa-node .q-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .qa-node .q-opt {
+      font-size: 11px;
+      color: var(--gl-text-muted);
+      background: var(--gl-bg);
+      border: 1px solid var(--gl-border);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
+    .qa-node .q-tag {
+      font-size: 10px;
+      color: var(--gl-purple);
+      background: var(--gl-purple-light);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-top: 6px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    /* METRIC CARDS */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .metric-card {
+      border: 1px solid var(--gl-border);
+      border-radius: 10px;
+      padding: 20px;
+      background: white;
+    }
+
+    .metric-card .m-label {
+      font-size: 11px;
+      color: var(--gl-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .metric-card .m-val {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--gl-navy);
+      margin-bottom: 4px;
+    }
+
+    .metric-card .m-desc {
+      font-size: 12px;
+      color: var(--gl-text-light);
+      line-height: 1.4;
+    }
+
+    .metric-card .m-target {
+      font-size: 11px;
+      color: var(--gl-teal);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    /* ROADMAP */
+    .roadmap {
+      position: relative;
+      margin: 28px 0;
+    }
+
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--gl-border);
+    }
+
+    .rm-phase {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .rm-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--gl-border);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gl-text-muted);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .rm-dot.active {
+      background: var(--gl-navy);
+      border-color: var(--gl-navy);
+      color: white;
+    }
+
+    .rm-content {}
+
+    .rm-phase-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gl-text-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .rm-phase-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gl-navy);
+      margin-bottom: 8px;
+    }
+
+    .rm-phase ul {
+      padding-left: 14px;
+    }
+
+    .rm-phase li {
+      font-size: 13px;
+      color: var(--gl-text-muted);
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+
+    .rm-phase li strong {
+      color: var(--gl-text);
+      font-weight: 500;
+    }
+
+    /* RECOMMENDATION CARDS */
+    .rec-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .rec-card {
+      border: 1px solid var(--gl-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .rec-card.top {
+      border-color: var(--gl-blue);
+    }
+
+    .rec-card-top {
+      background: var(--gl-blue-light);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--gl-border);
+    }
+
+    .rec-card.top .rec-card-top {
+      background: var(--gl-blue);
+    }
+
+    .rec-card-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: var(--gl-blue);
+    }
+
+    .rec-card.top .rec-card-tag {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .rec-card-course {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gl-navy);
+      margin-top: 2px;
+    }
+
+    .rec-card.top .rec-card-course {
+      color: white;
+    }
+
+    .rec-card-body {
+      padding: 12px 14px;
+    }
+
+    .rec-card-detail {
+      font-size: 11.5px;
+      color: var(--gl-text-muted);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .rec-cta {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--gl-border);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      background: transparent;
+      color: var(--gl-blue);
+      cursor: pointer;
+      margin-top: 10px;
+      font-family: var(--sans);
+    }
+
+    .rec-card.top .rec-cta {
+      background: var(--gl-blue);
+      color: white;
+      border-color: var(--gl-blue);
+    }
+
+    /* FUNNEL */
+    .funnel {
+      margin: 24px 0;
+    }
+
+    .funnel-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .funnel-label {
+      font-size: 12px;
+      color: var(--gl-text-muted);
+      width: 200px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .funnel-bar-wrap {
+      flex: 1;
+      background: var(--gl-bg);
+      border-radius: 4px;
+      height: 24px;
+      overflow: hidden;
+      border: 1px solid var(--gl-border);
+    }
+
+    .funnel-bar {
+      height: 100%;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+      transition: width 0.3s;
+    }
+
+    .funnel-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gl-navy);
+      width: 50px;
+      text-align: right;
+    }
+
+    /* RISK TABLE */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .risk-card {
+      border: 1px solid var(--gl-border);
+      border-radius: 8px;
+      padding: 16px;
+      background: white;
+    }
+
+    .risk-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .risk-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .risk-icon.high {
+      background: var(--gl-coral-light);
+      color: var(--gl-coral);
+    }
+
+    .risk-icon.med {
+      background: var(--gl-amber-light);
+      color: var(--gl-amber);
+    }
+
+    .risk-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gl-navy);
+    }
+
+    .risk-body {
+      font-size: 12px;
+      color: var(--gl-text-muted);
+      line-height: 1.5;
+    }
+
+    .risk-mit {
+      font-size: 12px;
+      color: var(--gl-teal);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    .doc-footer {
+      background: var(--gl-bg);
+      border-top: 1px solid var(--gl-border);
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 0;
+    }
+
+    .doc-footer-left {
+      font-size: 12px;
+      color: var(--gl-text-light);
+      line-height: 1.8;
+    }
+
+    .doc-footer-right {
+      font-size: 11px;
+      color: var(--gl-text-light);
+      text-align: right;
+    }
+
+    .doc-footer strong {
+      color: var(--gl-text-muted);
+      font-weight: 500;
+    }
+
+    /* LEAD CAPTURE */
+    .lead-form {
+      background: white;
+      border: 1px solid var(--gl-border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 420px;
+      margin: 24px 0;
+    }
+
+    .lead-form-header {
+      background: var(--gl-navy);
+      padding: 16px 20px;
+      color: white;
+    }
+
+    .lead-form-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .lead-form-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .lead-form-body {
+      padding: 18px 20px;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      color: var(--gl-text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1px solid var(--gl-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--gl-text);
+      background: var(--gl-bg);
+      font-family: var(--sans);
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--gl-blue);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .form-disclaimer {
+      font-size: 10px;
+      color: var(--gl-text-light);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    @media print {
+      .cover {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-tag">UX Strategy Document — Confidential</div>
+    <h1>Finding the right AI course<br>shouldn't be <em>hard work</em></h1>
+    <p class="cover-sub">A UX strategy for an intelligent, lead-qualifying AI Course Finder — converting catalogue
+      traffic into rich, actionable leads at lower cost per acquisition.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Prepared by</label>
+        <span>UX Team</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Scope</label>
+        <span>US Market · 20 AI Courses</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Initiative</label>
+        <span>Common AI Catalogue LP</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Version</label>
+        <span>1.0 — April 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: BUSINESS CONTEXT -->
+  <div class="page">
+    <div class="section">
+      <div class="section-num">01 — Business Context</div>
+      <div class="section-title">Where we are today</div>
+      <p class="section-intro">A clear-eyed look at the current performance model — what's working, what's costing us,
+        and what data we're leaving on the table.</p>
+
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="num">70%</div>
+          <div class="label">of US leads from organic & paid search</div>
+          <div class="delta">Highly concentrated risk</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num">8–10%</div>
+          <div class="label">conversion rate on individual course LPs</div>
+          <div class="delta">Industry avg: 5–12%</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num">20×</div>
+          <div class="label">separate ad campaigns for AI courses alone</div>
+          <div class="delta">Duplicated spend & effort</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num">90%</div>
+          <div class="label">of visitors drop off with zero intent data captured</div>
+          <div class="delta">Dark traffic — no insights</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label problem">Problems with current model</div>
+          <ul>
+            <li>Each of <strong>20 AI courses competes in Google Ads independently</strong>, inflating CPA and
+              cannibalising keywords</li>
+            <li>Individual LPs can only answer <strong>"is this specific course right for me?"</strong> — most visitors
+              aren't sure yet</li>
+            <li><strong>90% bounce rate</strong> produces no signal on what users actually want — zero intent data for
+              sales</li>
+            <li>No programmatic way to <strong>match a user's career goal</strong> to the right programme at point of
+              search</li>
+            <li>Sales team receives <strong>minimal context</strong> with each lead — just name, email, course interest
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label opp">The opportunity</div>
+          <ul>
+            <li>Consolidate AI course ad spend behind <strong>one broad-match URL</strong>, capturing head & long-tail
+              queries together</li>
+            <li>Replace passive browsing with an <strong>active, guided experience</strong> that feels like talking to
+              an advisor</li>
+            <li>Use a <strong>dynamic Q&A flow</strong> to gather rich intent data from every user — even those who
+              don't convert</li>
+            <li>Surface the <strong>right course at the right moment</strong>, reducing friction and improving lead
+              quality</li>
+            <li>Give sales a <strong>structured lead profile</strong> (role, goal, budget, timeline, experience) for
+              smarter outreach</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>CEO Directive:</strong> Consolidate all AI course traffic behind a single destination — "We will help
+        you find the best AI course that suits you" — to reduce ad spend fragmentation while generating more leads with
+        richer qualification data.
+      </div>
+    </div>
+
+    <!-- SECTION 2: STRATEGY -->
+    <div class="section">
+      <div class="section-num">02 — UX Strategy</div>
+      <div class="section-title">The AI Course Finder model</div>
+      <p class="section-intro">A three-act experience: earn trust on the landing page, capture a lead at minimum
+        friction, then let the Agentic AI earn its keep by matching the user to their ideal programme.</p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-box active">
+            <div class="step-num">Act I</div>
+            <div class="step-name">Common Landing Page</div>
+            <div class="step-desc">Broad value prop. Trust signals. One primary CTA. Zero course clutter.</div>
+          </div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-box active">
+            <div class="step-num">Act II</div>
+            <div class="step-name">Lead Capture Modal</div>
+            <div class="step-desc">Name + Email + Phone. Minimal friction. Unlock the conversation.</div>
+          </div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-box active">
+            <div class="step-num">Act III</div>
+            <div class="step-name">Agentic AI Q&A</div>
+            <div class="step-desc">Conversational qualification. 5–7 dynamic questions. Contextual follow-ups.</div>
+          </div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-box active">
+            <div class="step-num">Output</div>
+            <div class="step-name">Personalised Match</div>
+            <div class="step-desc">2–3 recommended courses + tagged lead profile sent to CRM.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Strategic principles</h3>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label opp">Lead-first, not course-first</div>
+          <ul>
+            <li>The LP does not list or rank individual courses — it sells the <strong>experience of being
+                guided</strong></li>
+            <li>This reduces the "decision before I'm ready" friction that causes 90% bounce</li>
+            <li>We capture a lead <em>before</em> recommendation, not after — ensuring no data is lost</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label opp">Data richness over volume</div>
+          <ul>
+            <li>Every Q&A answer becomes a <strong>structured CRM tag</strong> — intent, experience level, budget,
+              timeline</li>
+            <li>Even users who don't enrol generate <strong>market intelligence</strong> about unmet needs in AI
+              education</li>
+            <li>Sales teams receive a <strong>qualification score + profile summary</strong>, not just contact details
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-teal">
+        <strong>Design hypothesis:</strong> A guided, conversation-style experience will convert at ≥15% (vs 8–10% on
+        individual LPs) because it removes the burden of choice from the user and replaces it with a promise: <em>"Tell
+          us about yourself and we'll find the right fit."</em>
+      </div>
+    </div>
+
+    <!-- SECTION 3: THE LP -->
+    <div class="section">
+      <div class="section-num">03 — Act I</div>
+      <div class="section-title">The Common Landing Page</div>
+      <p class="section-intro">One URL. One job. The LP exists to build enough trust and curiosity that the user clicks
+        the primary CTA. Nothing more.</p>
+
+      <h3>Information architecture</h3>
+
+      <div class="wireframe-wrap">
+        <div class="wireframe-bar">
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-url">mygreatlearning.com/ai-courses</div>
+        </div>
+        <div class="wireframe-body">
+
+          <!-- Hero -->
+          <div class="lp-hero">
+            <div class="lp-nav">
+              <div class="lp-logo">Great Learning</div>
+              <div class="lp-nav-links">
+                <span>All Programs</span>
+                <span>About</span>
+                <span>Blog</span>
+              </div>
+            </div>
+            <div class="lp-badge">Powered by Agentic AI · US Edition</div>
+            <div class="lp-h1">Find the AI course<br>that's right for you</div>
+            <p class="lp-sub">Answer a few questions and our AI advisor matches you with the best programme from 20+
+              courses — based on your goals, experience, and timeline.</p>
+            <div class="lp-cta-row">
+              <button class="lp-cta-primary">Find my best AI course →</button>
+              <span class="lp-cta-secondary">Takes 2 minutes · No cost</span>
+            </div>
+            <div class="lp-social-proof">
+              <div class="lp-sp-item"><strong>9M+</strong> Learners enrolled</div>
+              <div class="lp-sp-item"><strong>91%</strong> Job placement rate</div>
+              <div class="lp-sp-item"><strong>170+</strong> Countries</div>
+              <div class="lp-sp-item"><strong>20+</strong> AI programmes</div>
+            </div>
+          </div>
+
+          <!-- Trust bar -->
+          <div class="lp-trust-bar">
+            <span>Courses from:</span>
+            <div class="trust-logo">MIT</div>
+            <div class="trust-logo">UT Austin</div>
+            <div class="trust-logo">Purdue</div>
+            <div class="trust-logo">LJMU</div>
+            <div class="trust-logo">NUS</div>
+            <span style="color: #9CA3AF; margin-left: 4px; font-size: 10px;">+ 15 more universities</span>
+          </div>
+
+          <!-- Course domain chips -->
+          <div class="lp-courses-strip">
+            <div class="lp-cs-label">Explore by AI domain</div>
+            <div class="lp-course-chips">
+              <div class="chip active">All AI Courses</div>
+              <div class="chip">Generative AI</div>
+              <div class="chip">Agentic AI</div>
+              <div class="chip">Machine Learning</div>
+              <div class="chip">AI for Business</div>
+              <div class="chip">Prompt Engineering</div>
+              <div class="chip">AI Product Management</div>
+            </div>
+          </div>
+
+          <!-- Testimonials -->
+          <div class="lp-testimonial-row">
+            <div
+              style="font-size: 12px; color: var(--gl-text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">
+              What our alumni say</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="testimonial-card">
+                <div class="tc-quote">"The course finder matched me to exactly the right programme. I went from Data
+                  Analyst to AI Engineer in 8 months."</div>
+                <div class="tc-person">
+                  <div class="tc-avatar">PR</div>
+                  <div>
+                    <div class="tc-name">Priya R.</div>
+                    <div class="tc-role">AI Engineer · Google</div>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="tc-quote">"I wasn't sure which AI course to pick. The guided Q&A narrowed it down in minutes
+                  — best decision I made."</div>
+                <div class="tc-person">
+                  <div class="tc-avatar">MK</div>
+                  <div>
+                    <div class="tc-name">Marcus K.</div>
+                    <div class="tc-role">ML Product Manager · Microsoft</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Sticky CTA (mobile) -->
+            <div
+              style="margin-top: 20px; padding: 16px; background: var(--gl-blue-light); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 13px; font-weight: 600; color: var(--gl-navy);">Ready to find your programme?
+                </div>
+                <div style="font-size: 11px; color: var(--gl-text-muted);">2-minute personalised match</div>
+              </div>
+              <button
+                style="background: var(--gl-blue); color: white; border: none; border-radius: 6px; padding: 10px 18px; font-size: 12px; font-weight: 600; font-family: var(--sans); cursor: pointer;">Get
+                matched →</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <h3>LP design principles</h3>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label opp">What we include</div>
+          <ul>
+            <li><strong>One primary CTA</strong> only in the hero — "Find my best AI course" — no secondary conversion
+              options above the fold</li>
+            <li><strong>Outcome-driven headline</strong> that promises discovery, not a product ("Find the course that's
+              right for you")</li>
+            <li><strong>Social proof in numbers</strong> — 9M+ learners, 91% placement — below the fold, not cluttering
+              the hero</li>
+            <li><strong>Domain chips</strong> for SEO signal and organic discovery — not as navigation to individual LPs
+            </li>
+            <li><strong>2–3 testimonials</strong> focused on the matching/discovery experience, not just course quality
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label problem">What we deliberately exclude</div>
+          <ul>
+            <li><strong>Course pricing</strong> — price-anchoring before qualification increases drop-off</li>
+            <li><strong>Individual course cards</strong> with full details — forces the wrong decision too early</li>
+            <li><strong>Multiple CTAs</strong> — the paradox of choice kills conversion. One CTA, one page job</li>
+            <li><strong>Programme comparison tables</strong> — this is the Q&A's job, not the LP's</li>
+            <li><strong>"Talk to our team" chat widget</strong> on first load — save it for post-Q&A drop-offs only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>SEO strategy note:</strong> The URL <code>mygreatlearning.com/ai-courses</code> should be structured to
+        capture broad-match AI queries ("best AI course online", "AI certification US", "learn AI 2026") while the
+        domain chips provide topical authority signals for long-tail sub-queries (Generative AI, Agentic AI, etc.) —
+        without requiring individual ad campaigns per course.
+      </div>
+    </div>
+
+    <!-- SECTION 4: LEAD CAPTURE -->
+    <div class="section">
+      <div class="section-num">04 — Act II</div>
+      <div class="section-title">Lead capture — minimum friction, maximum signal</div>
+      <p class="section-intro">The moment the user clicks the primary CTA, a modal appears. This is our lead gate. The
+        design goal is to make submitting feel like the natural next step, not a form to fill.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;">
+        <div>
+          <h3>Lead capture modal</h3>
+          <div class="lead-form">
+            <div class="lead-form-header">
+              <div class="lead-form-title">Let's find your perfect AI course</div>
+              <div class="lead-form-sub">Answer 5 questions · See personalised recommendations</div>
+            </div>
+            <div class="lead-form-body">
+              <div class="form-row">
+                <label class="form-label">Full name</label>
+                <div class="form-input" style="color: var(--gl-text-light); font-size: 12px; line-height: 32px;">Your
+                  name</div>
+              </div>
+              <div class="form-row">
+                <label class="form-label">Work email</label>
+                <div class="form-input" style="color: var(--gl-text-light); font-size: 12px; line-height: 32px;">
+                  you@company.com</div>
+              </div>
+              <div class="form-row">
+                <label class="form-label">Phone number</label>
+                <div class="form-input" style="color: var(--gl-text-light); font-size: 12px; line-height: 32px;">+1
+                  (000) 000-0000</div>
+              </div>
+              <button class="form-submit">Start my AI course finder →</button>
+              <div class="form-disclaimer">No spam. We only contact you about your recommendation.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Design rationale</h3>
+          <p>The lead form captures exactly three fields — name, email, phone — before the conversation begins. Any more
+            fields at this stage increases drop-off without meaningful gain; the Q&A flow that follows will gather
+            everything else we need.</p>
+
+          <div class="callout callout-teal" style="margin-top: 16px;">
+            <strong>CRM write on submit:</strong> The moment the user submits this form, a lead record is created in the
+            CRM with <code>source=ai_course_finder</code>, <code>status=in_qualification</code>, and
+            <code>utm_params</code> from the originating search query. The sales team can see a live pipeline of users
+            mid-Q&A.
+          </div>
+
+          <h3 style="margin-top: 24px;">Why phone is required here</h3>
+          <p style="font-size: 13.5px; color: var(--gl-text-muted);">In the US market, sales callbacks significantly
+            improve conversion. Requiring phone at the gate — while unusual — is offset by the value promise: "We'll
+            call you with your personalised recommendation." This sets an expectation for the outbound sales contact
+            that follows.</p>
+
+          <div class="callout callout-amber" style="margin-top: 16px;">
+            <strong>A/B test consideration:</strong> If lead volume is lower than expected, test making phone optional
+            or moving it to after the Q&A. The Q&A completion itself becomes a qualification signal strong enough to
+            warrant outreach.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: AGENTIC Q&A -->
+    <div class="section">
+      <div class="section-num">05 — Act III</div>
+      <div class="section-title">The Agentic AI conversation</div>
+      <p class="section-intro">After lead capture, the user enters a conversational interface powered by an Agentic AI
+        backend. This is not a static questionnaire — the AI adapts follow-up questions based on prior answers, creating
+        a genuinely personalised experience.</p>
+
+      <h3>The question architecture</h3>
+      <p>The Q&A is structured in three layers: <strong>Context</strong> (who you are), <strong>Intent</strong> (what
+        you want), and <strong>Constraints</strong> (what shapes your decision). Each layer feeds both the
+        recommendation engine and the CRM tagging schema.</p>
+
+      <div class="qa-tree">
+
+        <div
+          style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--gl-text-light); margin-bottom: 16px;">
+          Layer 1 — Context (who you are)</div>
+
+        <div class="qa-node" style="margin-bottom: 16px;">
+          <div class="q-label">Q1 — Role context</div>
+          <div class="q-text">"What best describes your current role?"</div>
+          <div class="q-opts">
+            <div class="q-opt">Software Engineer</div>
+            <div class="q-opt">Data Analyst / Scientist</div>
+            <div class="q-opt">Product Manager</div>
+            <div class="q-opt">Business / Strategy</div>
+            <div class="q-opt">Non-tech professional</div>
+            <div class="q-opt">Student / Fresher</div>
+            <div class="q-opt">Other</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.current_role</div>
+        </div>
+
+        <div class="qa-node" style="margin-bottom: 16px;">
+          <div class="q-label">Q2 — AI experience (adapts to Q1 answer)</div>
+          <div class="q-text">"How would you rate your current experience with AI / ML?"</div>
+          <div class="q-opts">
+            <div class="q-opt">Beginner — I've heard of it</div>
+            <div class="q-opt">Familiar — Used AI tools casually</div>
+            <div class="q-opt">Intermediate — Built basic models</div>
+            <div class="q-opt">Advanced — Deployed AI in production</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.experience_level</div>
+        </div>
+
+        <div
+          style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--gl-text-light); margin: 20px 0 16px;">
+          Layer 2 — Intent (what you want)</div>
+
+        <div class="qa-node" style="margin-bottom: 16px;">
+          <div class="q-label">Q3 — Primary goal</div>
+          <div class="q-text">"What is your primary reason for learning AI right now?"</div>
+          <div class="q-opts">
+            <div class="q-opt">Switch to an AI/ML role</div>
+            <div class="q-opt">Add AI skills to current role</div>
+            <div class="q-opt">Get a recognised certification</div>
+            <div class="q-opt">Start or grow a business using AI</div>
+            <div class="q-opt">Academic / research interest</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.primary_intent</div>
+        </div>
+
+        <div class="qa-node" style="margin-bottom: 16px;">
+          <div class="q-label">Q4 — Target outcome (conditional on Q3)</div>
+          <div class="q-text">"If Q3 = 'Switch to AI role': Which AI role interests you most?"</div>
+          <div class="q-opts">
+            <div class="q-opt">ML Engineer</div>
+            <div class="q-opt">AI Product Manager</div>
+            <div class="q-opt">Prompt / LLM Engineer</div>
+            <div class="q-opt">AI Research Scientist</div>
+            <div class="q-opt">Data Scientist (AI-focused)</div>
+            <div class="q-opt">Not sure yet</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.target_role + lead.intent_clarity</div>
+        </div>
+
+        <div
+          style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--gl-text-light); margin: 20px 0 16px;">
+          Layer 3 — Constraints (what shapes your decision)</div>
+
+        <div class="qa-node" style="margin-bottom: 16px;">
+          <div class="q-label">Q5 — Timeline</div>
+          <div class="q-text">"How soon are you hoping to complete a programme?"</div>
+          <div class="q-opts">
+            <div class="q-opt">ASAP — I'm ready to start</div>
+            <div class="q-opt">Within 3 months</div>
+            <div class="q-opt">3–6 months</div>
+            <div class="q-opt">Just exploring for now</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.timeline + lead.urgency_score</div>
+        </div>
+
+        <div class="qa-node" style="margin-bottom: 16px;">
+          <div class="q-label">Q6 — Learning format</div>
+          <div class="q-text">"What kind of learning experience works best for you?"</div>
+          <div class="q-opts">
+            <div class="q-opt">Self-paced — I'll go at my own speed</div>
+            <div class="q-opt">Live classes with cohort</div>
+            <div class="q-opt">1-on-1 mentored programme</div>
+            <div class="q-opt">Flexible hybrid (mix of above)</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.learning_preference</div>
+        </div>
+
+        <div class="qa-node">
+          <div class="q-label">Q7 — Budget range</div>
+          <div class="q-text">"What investment range are you considering for this course?"</div>
+          <div class="q-opts">
+            <div class="q-opt">Under $500</div>
+            <div class="q-opt">$500 – $2,000</div>
+            <div class="q-opt">$2,000 – $5,000</div>
+            <div class="q-opt">$5,000+ (if outcomes guaranteed)</div>
+            <div class="q-opt">My employer may sponsor this</div>
+          </div>
+          <div class="q-tag">CRM tag: lead.budget_range + lead.employer_sponsor_flag</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Agentic AI behaviour:</strong> The backend AI does not ask all 7 questions every time. Based on earlier
+        answers, it may skip questions (e.g. a Beginner won't be asked about production deployment experience), add
+        follow-up probes (e.g. "You mentioned career switch — have you spoken to anyone in that role?"), or reframe
+        questions contextually. The goal is a conversation that feels like a knowledgeable advisor, not a survey.
+      </div>
+
+      <h3>What the chat UI looks like</h3>
+
+      <div class="wireframe-wrap">
+        <div class="wireframe-bar">
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-url">AI Course Advisor — Powered by Great Learning</div>
+        </div>
+        <div class="chat-wrap">
+          <div style="max-width: 500px; margin: 0 auto;">
+            <div class="chat-header">
+              <div class="chat-avatar">GL</div>
+              <div class="chat-header-text">
+                <div class="chat-header-name">Aria · AI Course Advisor</div>
+                <div class="chat-header-sub">Great Learning · Typically responds instantly</div>
+              </div>
+            </div>
+            <div class="chat-body">
+              <div class="msg bot">
+                <div class="msg-bubble">Hi Marcus! I'm Aria, your AI course advisor. I'll help you find the right
+                  programme from our 20+ AI courses. This takes about 2 minutes. Ready? 👋</div>
+              </div>
+              <div class="msg bot">
+                <div>
+                  <div class="msg-bubble">First — what best describes your current role?</div>
+                  <div class="msg-options">
+                    <div class="msg-opt">Software Engineer</div>
+                    <div class="msg-opt">Data Analyst</div>
+                    <div class="msg-opt">Product Manager</div>
+                    <div class="msg-opt">Business role</div>
+                    <div class="msg-opt">Student</div>
+                  </div>
+                </div>
+              </div>
+              <div class="msg user">
+                <div class="msg-bubble">Product Manager</div>
+              </div>
+              <div class="msg bot">
+                <div>
+                  <div class="msg-bubble">Great! For a PM looking to level up in AI — I have some targeted options in
+                    mind. How hands-on is your current AI experience?</div>
+                  <div class="msg-options">
+                    <div class="msg-opt">Mostly conceptual</div>
+                    <div class="msg-opt">Used tools like ChatGPT</div>
+                    <div class="msg-opt">Worked alongside ML teams</div>
+                    <div class="msg-opt">Built AI-powered products</div>
+                  </div>
+                </div>
+              </div>
+              <div class="msg user">
+                <div class="msg-bubble">Worked alongside ML teams</div>
+              </div>
+              <div class="msg bot">
+                <div class="msg-bubble">That's a solid foundation! So you understand the technical side but want to go
+                  deeper. Is your primary goal to transition fully into an AI PM role, or to add AI skills to your
+                  existing PM toolkit?</div>
+              </div>
+              <div class="chat-input-row">
+                <div class="chat-input">Type a message or choose an option above...</div>
+                <div class="chat-send">↑</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Conversation design principles</h3>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label opp">Conversation feel</div>
+          <ul>
+            <li>The AI <strong>acknowledges each answer</strong> before asking the next question — "Great, so you're in
+              a PM role…"</li>
+            <li>Questions are <strong>never numbered</strong> — this is a conversation, not a form</li>
+            <li>Users can type freely <strong>or</strong> tap answer chips — both inputs are accepted and parsed by the
+              AI</li>
+            <li>A <strong>typing indicator</strong> (3 dots) appears before each AI response to simulate human pacing
+            </li>
+            <li>A subtle <strong>progress bar</strong> at the top shows approximate completion (not step numbers)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label opp">Intelligence behaviours</div>
+          <ul>
+            <li><strong>Short-circuit paths:</strong> If a user's answers clearly match one course (e.g. Beginner +
+              Career Change + Mentored), the AI may offer a recommendation at Q4 rather than completing all 7</li>
+            <li><strong>Clarification loops:</strong> If an answer is ambiguous, the AI probes once before moving on
+            </li>
+            <li><strong>Drop-off recovery:</strong> If the user goes idle for 60s, the AI sends a gentle nudge — "Take
+              your time — I'm here when you're ready"</li>
+            <li><strong>Escalation option:</strong> At any point, user can say "I'd rather speak to someone" and be
+              routed to a sales consultant</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: RECOMMENDATION OUTPUT -->
+    <div class="section">
+      <div class="section-num">06 — The Output</div>
+      <div class="section-title">Personalised course recommendations</div>
+      <p class="section-intro">After the Q&A concludes, the AI presents 2–3 tailored course recommendations ranked by
+        match confidence — not popularity or margin. This is where the user transitions from lead to prospect.</p>
+
+      <div class="callout callout-teal">
+        <strong>Recommendation logic:</strong> The Agentic AI backend maps Q&A tags to a course eligibility matrix (role
+        × experience × goal × budget × format). The top 2–3 matches are surfaced with an explanation of <em>why</em>
+        each is relevant to this specific user. This explainability is critical to trust.
+      </div>
+
+      <h3>Recommendation screen layout</h3>
+
+      <div class="wireframe-wrap">
+        <div class="wireframe-bar">
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-dot"></div>
+          <div class="wireframe-url">Your AI course matches — Great Learning</div>
+        </div>
+        <div style="padding: 24px 28px; background: #F9FAFB;">
+          <div style="margin-bottom: 20px;">
+            <div
+              style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gl-text-light); margin-bottom: 4px; font-weight: 600;">
+              Based on your answers</div>
+            <div style="font-size: 18px; font-family: var(--serif); color: var(--gl-navy); margin-bottom: 6px;">Here are
+              your 3 best AI course matches, Marcus</div>
+            <div style="font-size: 12px; color: var(--gl-text-muted);">Matched to: Product Manager · AI-experienced ·
+              Career transition · Mentored learning · $2–5K budget</div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-card top">
+              <div class="rec-card-top">
+                <div class="rec-card-tag">Best match · 96% fit</div>
+                <div class="rec-card-course">AI Product Management<br>— UT Austin</div>
+              </div>
+              <div class="rec-card-body">
+                <div class="rec-card-detail">12 weeks · Live + Mentored · $3,200<br><span
+                    style="color: var(--gl-teal); font-weight: 500;">Matches your PM background + career transition
+                    goal</span></div>
+                <button class="rec-cta">Enrol or learn more →</button>
+              </div>
+            </div>
+            <div class="rec-card">
+              <div class="rec-card-top">
+                <div class="rec-card-tag" style="color: var(--gl-text-muted);">Strong match · 88% fit</div>
+                <div class="rec-card-course" style="color: var(--gl-navy);">Generative AI for<br>Business Leaders</div>
+              </div>
+              <div class="rec-card-body">
+                <div class="rec-card-detail">8 weeks · Self-paced · $1,800<br><span
+                    style="color: var(--gl-text-muted);">Broader AI fluency for senior stakeholders</span></div>
+                <button class="rec-cta" style="color: var(--gl-text-muted); border-color: var(--gl-border);">View
+                  programme</button>
+              </div>
+            </div>
+            <div class="rec-card">
+              <div class="rec-card-top">
+                <div class="rec-card-tag" style="color: var(--gl-text-muted);">Good match · 81% fit</div>
+                <div class="rec-card-course" style="color: var(--gl-navy);">ML Engineering<br>Foundations</div>
+              </div>
+              <div class="rec-card-body">
+                <div class="rec-card-detail">16 weeks · Cohort-based · $4,500<br><span
+                    style="color: var(--gl-text-muted);">Technical depth — if you want to go hands-on</span></div>
+                <button class="rec-cta" style="color: var(--gl-text-muted); border-color: var(--gl-border);">View
+                  programme</button>
+              </div>
+            </div>
+          </div>
+          <div
+            style="margin-top: 16px; padding: 14px 16px; background: white; border: 1px solid var(--gl-border); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 13px; color: var(--gl-text-muted);">Not sure which to pick? <strong
+                style="color: var(--gl-navy);">A course advisor will call you</strong> to walk through your options.
+            </div>
+            <div
+              style="font-size: 11px; color: var(--gl-blue); font-weight: 500; white-space: nowrap; margin-left: 16px;">
+              Expected call: within 24hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Post-recommendation behaviour</h3>
+      <p>The recommendation screen is not the end of the experience — it is the handoff to the sales team. Three paths
+        are available:</p>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label opp">Path A — Self-serve</div>
+          <ul>
+            <li>User clicks into an individual course page (from the recommendation) and converts directly</li>
+            <li>The lead in CRM is updated: <strong>status = converted, course = [enrolled course]</strong></li>
+            <li>Attribution chain preserved back to the original search query via UTM</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label opp">Path B — Sales-assisted</div>
+          <ul>
+            <li>User doesn't click through — sales team receives the full Q&A profile and calls within 24hrs</li>
+            <li>Sales agent opens the call with <strong>contextualised opener</strong>: "Hi Marcus, I see you're a PM
+              looking to move into AI Product roles — I've got a few thoughts on your match"</li>
+            <li>No cold call; a warm, informed conversation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7: DATA TAGGING -->
+    <div class="section">
+      <div class="section-num">07 — Lead Intelligence</div>
+      <div class="section-title">Data tagging schema</div>
+      <p class="section-intro">Every user who enters the Q&A — whether or not they convert — generates a structured data
+        profile. This is the core business intelligence asset that makes the CEO's vision operationally real.</p>
+
+      <table class="tag-table">
+        <thead>
+          <tr>
+            <th>CRM Tag</th>
+            <th>Source Question</th>
+            <th>Possible Values</th>
+            <th>Business Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>lead.current_role</code></td>
+            <td>Q1 — Current role</td>
+            <td>
+              <span class="tag-pill">software_engineer</span>
+              <span class="tag-pill">data_analyst</span>
+              <span class="tag-pill">product_manager</span>
+              <span class="tag-pill">business_role</span>
+              <span class="tag-pill">student</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Segment leads by persona; tailor sales script;
+              plan course content roadmap</td>
+          </tr>
+          <tr>
+            <td><code>lead.experience_level</code></td>
+            <td>Q2 — AI experience</td>
+            <td>
+              <span class="tag-pill teal">beginner</span>
+              <span class="tag-pill teal">familiar</span>
+              <span class="tag-pill teal">intermediate</span>
+              <span class="tag-pill teal">advanced</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Route to appropriate course tier; identify gaps in
+              beginner vs advanced content supply</td>
+          </tr>
+          <tr>
+            <td><code>lead.primary_intent</code></td>
+            <td>Q3 — Primary goal</td>
+            <td>
+              <span class="tag-pill blue">career_switch</span>
+              <span class="tag-pill blue">upskill</span>
+              <span class="tag-pill blue">certification</span>
+              <span class="tag-pill blue">business_use</span>
+              <span class="tag-pill blue">academic</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Highest-value signal; determines messaging
+              strategy for sales follow-up; input to LTV prediction</td>
+          </tr>
+          <tr>
+            <td><code>lead.target_role</code></td>
+            <td>Q4 — Target role (conditional)</td>
+            <td>
+              <span class="tag-pill">ml_engineer</span>
+              <span class="tag-pill">ai_pm</span>
+              <span class="tag-pill">prompt_engineer</span>
+              <span class="tag-pill">data_scientist</span>
+              <span class="tag-pill">ai_researcher</span>
+              <span class="tag-pill">undecided</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Course-to-role matching; content gap analysis;
+              employer partner targeting</td>
+          </tr>
+          <tr>
+            <td><code>lead.timeline</code></td>
+            <td>Q5 — Timeline</td>
+            <td>
+              <span class="tag-pill amber">immediate</span>
+              <span class="tag-pill amber">within_3mo</span>
+              <span class="tag-pill amber">3_to_6mo</span>
+              <span class="tag-pill amber">exploring</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Priority score for sales team; determines cadence
+              and urgency of follow-up</td>
+          </tr>
+          <tr>
+            <td><code>lead.learning_preference</code></td>
+            <td>Q6 — Format</td>
+            <td>
+              <span class="tag-pill teal">self_paced</span>
+              <span class="tag-pill teal">live_cohort</span>
+              <span class="tag-pill teal">mentored</span>
+              <span class="tag-pill teal">hybrid</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Product roadmap input; capacity planning for live
+              sessions; mentor matching</td>
+          </tr>
+          <tr>
+            <td><code>lead.budget_range</code></td>
+            <td>Q7 — Budget</td>
+            <td>
+              <span class="tag-pill amber">under_500</span>
+              <span class="tag-pill amber">500_2000</span>
+              <span class="tag-pill amber">2000_5000</span>
+              <span class="tag-pill amber">5000_plus</span>
+              <span class="tag-pill amber">employer_sponsored</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Pricing strategy; upsell/downsell routing;
+              identify employer B2B opportunity</td>
+          </tr>
+          <tr>
+            <td><code>lead.recommended_course</code></td>
+            <td>AI recommendation engine output</td>
+            <td>
+              <span class="tag-pill blue">AI_PM_UT_Austin</span>
+              <span class="tag-pill blue">GenAI_Business</span>
+              <span class="tag-pill blue">ML_Engineering</span>
+              <span class="tag-pill blue">...</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Course-level demand signal; helps identify which
+              courses resonate with which personas</td>
+          </tr>
+          <tr>
+            <td><code>lead.qa_completion_pct</code></td>
+            <td>Behaviour — how far they got</td>
+            <td>
+              <span class="tag-pill">0%</span>
+              <span class="tag-pill">25%</span>
+              <span class="tag-pill">50%</span>
+              <span class="tag-pill">75%</span>
+              <span class="tag-pill">100%</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Critical dark-traffic insight: even partial Q&A
+              data reveals which question causes most drop-off and what the 90% wanted</td>
+          </tr>
+          <tr>
+            <td><code>lead.utm_source_query</code></td>
+            <td>Originating Google search / ad</td>
+            <td>
+              <span class="tag-pill blue">ai_course_online</span>
+              <span class="tag-pill blue">best_ai_cert_us</span>
+              <span class="tag-pill blue">agentic_ai_course</span>
+            </td>
+            <td style="font-size: 12px; color: var(--gl-text-muted);">Connects search keyword → lead profile →
+              conversion — closes the full attribution loop</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-teal">
+        <strong>The dark traffic insight:</strong> The <code>lead.qa_completion_pct</code> tag is the most strategically
+        novel data point. When a user drops off at Q5 (budget), we know their role, experience, intent, and target role
+        — even without a conversion. Aggregate this data across 10,000 sessions and you have a comprehensive picture of
+        the 90% who previously vanished with zero information.
+      </div>
+    </div>
+
+    <!-- SECTION 8: FUNNEL + SUCCESS METRICS -->
+    <div class="section">
+      <div class="section-num">08 — Success Metrics</div>
+      <div class="section-title">How we measure success</div>
+      <p class="section-intro">The success criteria has two dimensions: volume (more leads than individual LPs) and
+        quality (richer data per lead). Both need to be tracked separately and together.</p>
+
+      <h3>Projected funnel model (US market)</h3>
+
+      <div class="funnel">
+        <div class="funnel-row">
+          <div class="funnel-label">Landing page visitors</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 100%; background: var(--gl-navy);">100,000 / mo</div>
+          </div>
+          <div class="funnel-num">100%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Primary CTA clicks</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 35%; background: #185FA5;">35,000</div>
+          </div>
+          <div class="funnel-num">35%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Lead form completions</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 25%; background: var(--gl-blue);">25,000</div>
+          </div>
+          <div class="funnel-num">25%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Q&A started (>Q1)</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 22%; background: var(--gl-purple);">22,000</div>
+          </div>
+          <div class="funnel-num">22%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Q&A completed (all Qs)</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 15%; background: var(--gl-teal);">15,000</div>
+          </div>
+          <div class="funnel-num">15%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Recommendation views</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 15%; background: #0E9F6E;">15,000</div>
+          </div>
+          <div class="funnel-num">15%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Enrolments (direct + sales)</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width: 3.5%; background: #064e3b; min-width: 60px;">3,500</div>
+          </div>
+          <div class="funnel-num">3.5%</div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Note:</strong> The 3.5% overall conversion (visitor → enrolment) compares favourably to individual LP
+        conversion because while the per-CTA rate may be similar, the <em>volume of leads captured</em> at the top of
+        the funnel is higher (one URL capturing all AI-related search intent), and the <em>sales conversion rate on
+          Q&A-qualified leads</em> should be significantly better than on cold LP leads.
+      </div>
+
+      <h3>KPI dashboard</h3>
+
+      <div class="metric-row">
+        <div class="metric-card">
+          <div class="m-label">Lead volume</div>
+          <div class="m-val">25K+</div>
+          <div class="m-desc">Qualified leads per month (form completions)</div>
+          <div class="m-target">↑ Target: 2× individual LP combined lead volume</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">Lead quality score</div>
+          <div class="m-val">7+ / 10</div>
+          <div class="m-desc">Composite score based on Q&A completion + intent clarity + timeline urgency</div>
+          <div class="m-target">↑ Target: ≥70% leads score 7+</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">Q&A completion rate</div>
+          <div class="m-val">≥60%</div>
+          <div class="m-desc">Users who complete the full Q&A after starting it</div>
+          <div class="m-target">↑ Baseline to establish in Month 1</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">Sales conversion rate</div>
+          <div class="m-val">≥20%</div>
+          <div class="m-desc">Q&A-qualified leads that enrol (vs 8–10% from cold LPs)</div>
+          <div class="m-target">↑ 2× improvement hypothesis</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">CPA reduction</div>
+          <div class="m-val">−30%</div>
+          <div class="m-desc">Cost per acquired student vs 20 × individual LP campaigns</div>
+          <div class="m-target">↑ Target: Measurable in Month 2–3</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">Dark traffic insight</div>
+          <div class="m-val">Q&A tags</div>
+          <div class="m-desc">Partial Q&A completers generate intent data even without conversion</div>
+          <div class="m-target">↑ New — no baseline to compare to</div>
+        </div>
+      </div>
+
+      <h3>Drop-off analysis — the new intelligence</h3>
+      <p style="font-size: 13.5px; color: var(--gl-text-muted);">The partial Q&A drop-off data is tracked by question.
+        If 40% of users abandon at Q7 (budget), this signals either a pricing problem or that the budget question should
+        be repositioned. This level of funnel intelligence was impossible with individual LPs where 90% left without a
+        trace.</p>
+    </div>
+
+    <!-- SECTION 9: IMPLEMENTATION ROADMAP -->
+    <div class="section">
+      <div class="section-num">09 — Roadmap</div>
+      <div class="section-title">Implementation plan</div>
+      <p class="section-intro">A phased build that launches an MVP quickly, validates the core hypothesis, then layers
+        in intelligence and optimisation.</p>
+
+      <div class="roadmap">
+        <div class="rm-phase">
+          <div class="rm-dot active">1</div>
+          <div class="rm-content">
+            <div class="rm-phase-label">Weeks 1–2</div>
+            <div class="rm-phase-title">Discovery & architecture</div>
+            <ul>
+              <li><strong>UX workshop:</strong> Align stakeholders on success metrics, CRM tagging schema, and sales
+                handoff workflow</li>
+              <li><strong>Content audit:</strong> Map all 20 AI courses to Q&A answer paths — define the recommendation
+                matrix</li>
+              <li><strong>Copy strategy:</strong> Write all Q&A question variants, AI persona (Aria) voice and tone
+                guide</li>
+              <li><strong>Tech scoping:</strong> Define Agentic AI integration points, CRM write API, UTM pass-through
+                logic</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot active">2</div>
+          <div class="rm-content">
+            <div class="rm-phase-label">Weeks 3–5</div>
+            <div class="rm-phase-title">Design & prototype</div>
+            <ul>
+              <li><strong>LP wireframes:</strong> Low-fi flows for all viewport sizes (desktop, tablet, mobile-first)
+              </li>
+              <li><strong>Interaction design:</strong> Chat UI component design — message bubbles, answer chips, typing
+                indicator, progress bar</li>
+              <li><strong>Prototype:</strong> Clickable Figma prototype covering 3 user journeys (Beginner
+                career-switcher, Intermediate upskiller, Exploring executive)</li>
+              <li><strong>Usability testing:</strong> 6 unmoderated sessions with US-based working professionals.
+                Iterate on Q&A flow clarity</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot active">3</div>
+          <div class="rm-content">
+            <div class="rm-phase-label">Weeks 6–9</div>
+            <div class="rm-phase-title">Build — MVP</div>
+            <ul>
+              <li><strong>LP build:</strong> Common landing page (hero, trust bar, chips, testimonials, sticky CTA)</li>
+              <li><strong>Lead capture modal:</strong> Form with CRM API write on submit</li>
+              <li><strong>Q&A shell:</strong> Static Q&A flow (no Agentic AI yet) — hardcoded paths to validate question
+                set before AI integration</li>
+              <li><strong>Recommendation screen:</strong> Dynamic course cards based on Q&A output from rule-based
+                engine</li>
+              <li><strong>Analytics instrumentation:</strong> Funnel events (CTA click, form submit, Q1–Q7 answered,
+                recommendation viewed, course clicked)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot active">4</div>
+          <div class="rm-content">
+            <div class="rm-phase-label">Weeks 10–12</div>
+            <div class="rm-phase-title">Launch & baseline</div>
+            <ul>
+              <li><strong>Soft launch:</strong> Route 20% of AI course ad traffic to the new common LP, keeping
+                individual LPs live as control</li>
+              <li><strong>A/B comparison:</strong> Measure lead volume, quality score, and CPA vs individual LP baseline
+              </li>
+              <li><strong>Sales team enablement:</strong> Train sales on reading CRM tags, using Q&A context in opening
+                calls</li>
+              <li><strong>Drop-off monitoring:</strong> Daily funnel review — identify which question causes most
+                abandonment</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot">5</div>
+          <div class="rm-content">
+            <div class="rm-phase-label">Month 3–4</div>
+            <div class="rm-phase-title">Agentic AI integration</div>
+            <ul>
+              <li>Replace rule-based Q&A with full <strong>Agentic AI backend</strong> — adaptive question flow,
+                free-text input parsing, contextual follow-ups</li>
+              <li>Implement <strong>short-circuit logic</strong>: AI can recommend at Q4 if confidence is high enough
+              </li>
+              <li>Add <strong>escalation path</strong>: "Talk to a person" handoff from within the chat</li>
+              <li>Expand CRM tagging to include <strong>AI-inferred signals</strong> (e.g. confidence score, ambiguity
+                flag, recommended_vs_clicked correlation)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot">6</div>
+          <div class="rm-content">
+            <div class="rm-phase-label">Month 5–6</div>
+            <div class="rm-phase-title">Scale & optimise</div>
+            <ul>
+              <li>Route <strong>100% of AI course ad traffic</strong> to the common LP; sunset individual LP campaigns
+              </li>
+              <li><strong>Personalisation layer:</strong> If user returns (cookie / email), pre-fill context from prior
+                session</li>
+              <li><strong>Business intelligence dashboard:</strong> Live view of Q&A tags aggregated — which roles,
+                goals, budgets, experience levels are visiting. Inputs to content and product roadmap decisions</li>
+              <li>Test <strong>expanded course domains</strong>: Apply the same model to Data Science (20 courses) and
+                Tech (30 courses)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 10: RISKS -->
+    <div class="section">
+      <div class="section-num">10 — Risks & Mitigations</div>
+      <div class="section-title">What could go wrong</div>
+      <p class="section-intro">A realistic assessment of the risks inherent in this model — and how design and product
+        decisions can mitigate them before they become problems.</p>
+
+      <div class="risk-grid">
+        <div class="risk-card">
+          <div class="risk-header">
+            <div class="risk-icon high">!</div>
+            <div class="risk-title">Q&A friction causes lower lead volume than individual LPs</div>
+          </div>
+          <div class="risk-body">Adding steps between landing and conversion is inherently riskier than a simple
+            "Enquire now" form. If users find the Q&A tedious or too long, raw lead volume may not improve.</div>
+          <div class="risk-mit">Mitigation: Keep Q&A to ≤7 questions, make phone optional in Phase 1, enable early
+            recommendation short-circuit at Q4. Monitor drop-off question daily in first 30 days.</div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-header">
+            <div class="risk-icon high">!</div>
+            <div class="risk-title">SEO regression during individual LP to common LP transition</div>
+          </div>
+          <div class="risk-body">Individual course LPs may have accumulated domain authority and keyword rankings.
+            Consolidating to one URL could initially reduce search ranking for specific course queries.</div>
+          <div class="risk-mit">Mitigation: Maintain individual course pages as non-ad-targeted SEO assets. Use the
+            common LP only for paid search. Gradually shift organic traffic via canonical tags and internal linking
+            strategy.</div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-header">
+            <div class="risk-icon med">~</div>
+            <div class="risk-title">Sales team cannot operationalise the richer lead data</div>
+          </div>
+          <div class="risk-body">If CRM tagging adds complexity without sales process changes, the data richness
+            advantage is theoretical. Sales teams may revert to generic scripts regardless of tag data.</div>
+          <div class="risk-mit">Mitigation: Co-design sales call scripts using Q&A tags before launch. Build a CRM view
+            that surfaces the 3 most actionable tags prominently. Run a 2-day sales enablement session at launch.</div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-header">
+            <div class="risk-icon med">~</div>
+            <div class="risk-title">Agentic AI gives poor recommendations, eroding trust</div>
+          </div>
+          <div class="risk-body">If the AI recommends an unsuitable course — or an obviously expensive one regardless of
+            budget — users lose trust in the platform and disengage immediately.</div>
+          <div class="risk-mit">Mitigation: Launch with rule-based engine first (Month 1–2). Build a validation dataset
+            from sales team feedback before deploying Agentic AI. Include "Why this recommendation?" explainer in every
+            card.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 11: OPEN QUESTIONS -->
+    <div class="section">
+      <div class="section-num">11 — Open Questions</div>
+      <div class="section-title">Decisions for the team</div>
+      <p class="section-intro">The following decisions require stakeholder input before the design can be finalised.
+        Each has a recommended default if no strong preference exists.</p>
+
+      <table class="tag-table">
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Options</th>
+            <th>Recommended default</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size: 13px; font-weight: 500;">Is phone number required at lead capture, or optional?</td>
+            <td style="font-size: 12.5px; color: var(--gl-text-muted);">Required (more sales-ready) vs Optional (higher
+              volume, lower friction)</td>
+            <td style="font-size: 12.5px;"><span class="tag-pill teal">Required</span> — test making it optional if M1
+              volume is lower than target</td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; font-weight: 500;">Should the common LP replace individual LPs for paid ads, or
+              run alongside?</td>
+            <td style="font-size: 12.5px; color: var(--gl-text-muted);">Replace (full consolidation) vs Hybrid (split
+              traffic)</td>
+            <td style="font-size: 12.5px;"><span class="tag-pill blue">Hybrid first</span> — 20% new LP / 80% existing
+              LPs for first 6 weeks, then flip if KPIs are met</td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; font-weight: 500;">Does the Q&A flow show a visible progress indicator?</td>
+            <td style="font-size: 12.5px; color: var(--gl-text-muted);">Progress bar (reduces anxiety, may cause gaming)
+              vs No indicator (more conversational)</td>
+            <td style="font-size: 12.5px;"><span class="tag-pill teal">Progress bar</span> — A/B test against no
+              indicator in Month 2</td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; font-weight: 500;">How many course recommendations are shown?</td>
+            <td style="font-size: 12.5px; color: var(--gl-text-muted);">1 (opinionated) vs 2 (choice) vs 3 (breadth)
+            </td>
+            <td style="font-size: 12.5px;"><span class="tag-pill blue">3 max</span> — with a clear "Best match" primary.
+              Never more than 3 to avoid paradox of choice</td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; font-weight: 500;">What happens if no course matches the user's Q&A profile
+              well?</td>
+            <td style="font-size: 12.5px; color: var(--gl-text-muted);">Show closest matches anyway vs Route to a human
+              advisor</td>
+            <td style="font-size: 12.5px;"><span class="tag-pill teal">Human escalation</span> — "Our AI couldn't find a
+              perfect match. A human advisor will reach out." Captures the lead while being honest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /page -->
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <div class="doc-footer-left">
+      <strong>Great Learning — AI Course Finder</strong><br>
+      UX Strategy Document v1.0<br>
+      UX Team · April 2026
+    </div>
+    <div class="doc-footer-right">
+      Internal document — confidential<br>
+      Do not distribute without approval<br>
+      <strong>Next review:</strong> Post-MVP launch (Week 12)
+    </div>
+  </div>
+
+</body>
+
+</html>

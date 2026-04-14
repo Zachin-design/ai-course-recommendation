@@ -1,0 +1,3 @@
+GreatLearning's website is a clean, trustworthy educational platform that communicates learning reliability through a blue-and-white binary palette. The design uses Great Learning Blue (#196AE5) — a deep, saturated blue — as the singular brand accent against white and near-black surfaces. The font family includes Poppins for title, headings and body text, and Lucide icons for iconography.
+
+The button system uses a distinctive 16px radius for rectangular-shaped CTAs with hover transitions to a darker blue (#0048B9). The spacing system is a 8px grid. Minimal shadow system — depth from color contrast between dark/light sections.
